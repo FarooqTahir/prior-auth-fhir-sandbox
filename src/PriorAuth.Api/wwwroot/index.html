@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prior Auth FHIR Sandbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Prior Auth FHIR Sandbox</h1>
+    <p>A payer-side prior authorization API shaped after HL7 Da Vinci PAS and CRD. Synthetic data only.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. Check an order (CRD)</h2>
+      <p>Sends a CDS Hooks <code>order-sign</code> request with two draft orders: a lumbar MRI and therapeutic exercise.</p>
+      <button id="crd">Run order-sign check</button>
+      <div id="cards"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Submit a request (PAS $submit)</h2>
+      <p>Each button posts a sample PAS Bundle to <code>/fhir/Claim/$submit</code>.</p>
+      <div class="buttons">
+        <button data-sample="approved-mri.json">MRI, criteria met</button>
+        <button data-sample="pended-knee-replacement.json">Knee replacement, clinical review</button>
+        <button data-sample="denied-cpap.json">CPAP, diagnosis not covered</button>
+        <button data-sample="mixed-two-items.json">MRI missing notes plus therapy</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Requests</h2>
+      <p>Pended items can be decided here, the way a utilization reviewer would. Then <code>$inquire</code> returns the final answer.</p>
+      <div id="requests"><p class="muted">No requests yet.</p></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "payer": "Sandbox Health Plan",
+  "rules": [
+    {
+      "code": "72148",
+      "system": "http://www.ama-assn.org/go/cpt",
+      "display": "MRI lumbar spine without contrast",
+      "requiresAuth": true,
+      "autoApproveDiagnoses": ["M54.16", "M54.17", "M51.16", "M51.17"],
+      "requiredDocumentation": ["conservative-therapy-6-weeks"]
+    },
+    {
+      "code": "E0601",
+      "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+      "display": "CPAP device",
+      "requiresAuth": true,
+      "autoApproveDiagnoses": ["G47.33"],
+      "requiredDocumentation": ["sleep-study"]
+    },
+    {
+      "code": "27447",
+      "system": "http://www.ama-assn.org/go/cpt",
+      "display": "Total knee arthroplasty",
+      "requiresAuth": true,
+      "autoApproveDiagnoses": [],
+      "requiredDocumentation": ["knee-imaging", "conservative-therapy-12-weeks"]
+    },
+    {
+      "code": "97110",
+      "system": "http://www.ama-assn.org/go/cpt",
+      "display": "Therapeutic exercise",
+      "requiresAuth": false,
+      "autoApproveDiagnoses": [],
+      "requiredDocumentation": []
+    }
+  ]
+}

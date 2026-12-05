@@ -1,0 +1,52 @@
+{
+  "hook": "order-sign",
+  "hookInstance": "d1577c69-dfbe-44ad-ba6d-3e05e953b2ea",
+  "context": {
+    "userId": "Practitioner/prac-1",
+    "patientId": "pat-1",
+    "draftOrders": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "ServiceRequest",
+            "id": "sr-1",
+            "status": "draft",
+            "intent": "order",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://www.ama-assn.org/go/cpt",
+                  "code": "72148"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/pat-1"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "ServiceRequest",
+            "id": "sr-2",
+            "status": "draft",
+            "intent": "order",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://www.ama-assn.org/go/cpt",
+                  "code": "97110"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/pat-1"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

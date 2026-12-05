@@ -1,0 +1,19 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:inquire-claim",
+      "resource": {
+        "resourceType": "Claim",
+        "use": "preauthorization",
+        "identifier": [
+          {
+            "system": "urn:sandbox:provider-claims",
+            "value": "PA-DEMO-002"
+          }
+        ]
+      }
+    }
+  ]
+}
