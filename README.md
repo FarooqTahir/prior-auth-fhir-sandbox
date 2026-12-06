@@ -22,7 +22,7 @@ flowchart LR
     CRD -- "cards: auth needed or not" --> EHR
     EHR -- "Claim/$submit (PAS Bundle)" --> PAS[PAS endpoint]
     PAS --> Rules[Coverage rules]
-    Rules -- "A1 approved / A3 denied" --> PAS
+    Rules -- "A1 certified / A3 not certified" --> PAS
     Rules -- "A4 pended" --> Review[Clinical reviewer]
     Review --> Store[(Request store)]
     PAS --> Store
